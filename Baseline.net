@@ -1,0 +1,6 @@
+* Baseline - measures LTspice start-up and shutdown time only
+V1 N001 0 1
+R1 N001 0 1k
+.op
+.backanno
+.end

@@ -1,0 +1,9 @@
+# Windows scripts must keep CRLF line endings
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+# macOS / Unix scripts must keep LF line endings
+*.command text eol=lf
+*.sh   text eol=lf
+# LTspice files: store byte-for-byte (Latin-1 encoded, used as benchmark inputs)
+*.asc  -text
+*.net  -text

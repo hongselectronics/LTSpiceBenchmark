@@ -1,3 +1,17 @@
+# LTspice outputs
 *.log
-*.net
 *.raw
+*.op.raw
+*.fft
+*.meas
+*.net
+!Baseline.net
+!netlists/*.net
+
+# Local benchmark results (paste them into an issue or share them deliberately)
+LTSpiceBenchmarkReport.txt
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
