@@ -61,7 +61,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$ScriptVersion = '2.1-win'
+$ScriptVersion = '2.1.1-win'
 $Inv = [Globalization.CultureInfo]::InvariantCulture
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 $BenchFiles = @('DCopPnt', 'LT3845_TA01', 'BuckBoost', 'MonteCarlo', 'SettleTime', 'Electrometer')
@@ -210,6 +210,30 @@ $LibLinePattern = '^\s*(\.(?:lib|include|inc))\s+(.+?)\s*$'
 function ConvertTo-PortableNetlist([string]$Text, [string]$Name) {
     # Strips machine-specific paths so the netlist can be used on any PC or Mac.
     $lines = $Text -split "`r?`n"
+    # LTspice names some instances with a section sign (L§T3a = inductor "T3a"), and its
+    # K statements refer to them by the part after it ("K3 T3a T3b"). Rewrite them as plain
+    # ASCII names (LT3a) and update the K statements, so no non-ASCII character is needed.
+    $sect = [string][char]0x00A7
+    $renamed = @{}
+    for ($k = 0; $k -lt $lines.Count; $k++) {
+        $m = [regex]::Match($lines[$k], '^([A-Za-z])' + $sect + '(\S+)')
+        if ($m.Success) {
+            $renamed[$m.Groups[2].Value.ToLowerInvariant()] = $m.Groups[1].Value + $m.Groups[2].Value
+            $lines[$k] = $m.Groups[1].Value + $m.Groups[2].Value + $lines[$k].Substring($m.Length)
+        }
+    }
+    if ($renamed.Count -gt 0) {
+        for ($k = 0; $k -lt $lines.Count; $k++) {
+            if ($lines[$k] -match '^[Kk]\S*\s') {
+                $tok = $lines[$k] -split '\s+'
+                for ($j = 1; $j -lt $tok.Count; $j++) {
+                    $key = $tok[$j].ToLowerInvariant()
+                    if ($renamed.ContainsKey($key)) { $tok[$j] = $renamed[$key] }
+                }
+                $lines[$k] = $tok -join ' '
+            }
+        }
+    }
     $out = New-Object System.Collections.Generic.List[string]
     $out.Add("* $Name - LTspiceBenchmark portable netlist (.lib/.include reduced to file names)")
     for ($k = 1; $k -lt $lines.Count; $k++) {

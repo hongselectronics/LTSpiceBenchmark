@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1 (December 2026)
+
+- **Windows:** fixed the netlist export for circuits whose LTspice instance names use `§`, such as Electrometer's `L§T3a` transformer windings. The `§` was written as `?`, which broke those circuits in `-UseNetlists` / `--use-netlists` mode. The export now writes them as plain names (`LT3a`) and updates the coupling (`K`) statements to match. Re-export with `Export-Netlists.bat` if you made netlists with 2.0 or 2.1.
+- README links to the companion [QSpiceBenchmark](https://github.com/hongselectronics/QSpiceBenchmark).
+
 ## 2.1 (December 2026)
 
 - **macOS:** runs the schematics (`.asc`) by default. This works with LTspice 26 for Mac, so no netlists from a Windows machine are needed. `--use-netlists` keeps the netlist path for older Mac builds.

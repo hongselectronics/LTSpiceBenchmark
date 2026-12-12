@@ -126,6 +126,10 @@ The original v1 reference was a Xeon E5-2670 running LTspice XVII, at a total of
 | `Baseline.asc`, `Baseline.net` | Tiny circuit used to measure LTspice start-up |
 | `netlists/` | Created by the Windows script; used by `-UseNetlists` / `--use-netlists` |
 
+## See also
+
+- [QSpiceBenchmark](https://github.com/hongselectronics/QSpiceBenchmark): the same approach for Qorvo QSpice. It reuses four of these circuits, so the two simulators can be compared on the same machine.
+
 ## Credits
 
 - **Eric Sims** ([@ericsims](https://github.com/ericsims)) created [LTSpiceBenchmark](https://github.com/ericsims/LTSpiceBenchmark) in March 2020. The concept, the six benchmark circuits and the original timing script are his work, and this project exists because of it. He also first identified Windows Defender's real-time scanning as the bottleneck on MonteCarlo-style runs.
